@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Constructed — Gender Across Time & Place</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="wireframe-tag">Scroll Story</div>
+
+  <!-- HERO -->
+  <div class="screen active" id="hero">
+    <div class="section-label">A choose-your-own-adventure</div>
+    <h1>What if you were born somewhere else?</h1>
+    <p class="sub">Gender isn't universal. Pick an era, scroll through the story, play a mini-game, and discover how masculinity and femininity are constructed — not inherited.</p>
+    <button class="start-btn" id="btnStart">Begin your journey</button>
+  </div>
+
+  <!-- ERA SELECT (MAP) -->
+  <div class="screen" id="eraSelect">
+    <div class="map-container">
+      <div class="map-grid"></div>
+      <svg class="map-svg" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+        <path d="M80,60 L160,40 L220,50 L260,80 L250,120 L220,150 L180,160 L140,150 L100,120 L80,90 Z" fill="#2a2825" opacity=".6"/>
+        <path d="M190,260 L220,240 L260,250 L280,280 L270,340 L240,400 L210,420 L180,390 L170,340 L175,300 Z" fill="#2a2825" opacity=".6"/>
+        <path d="M420,80 L480,60 L530,70 L560,90 L540,130 L510,150 L480,140 L450,120 L430,100 Z" fill="#2a2825" opacity=".6"/>
+        <path d="M470,40 L490,30 L510,35 L520,55 L510,75 L490,70 L475,55 Z" fill="#2a2825" opacity=".6"/>
+        <path d="M440,160 L500,150 L540,180 L550,230 L540,300 L510,360 L480,390 L450,370 L430,320 L420,260 L430,200 Z" fill="#2a2825" opacity=".6"/>
+        <path d="M560,100 L620,90 L680,110 L700,150 L680,190 L640,200 L600,180 L570,140 Z" fill="#2a2825" opacity=".6"/>
+        <path d="M680,60 L740,50 L800,70 L830,110 L820,160 L780,180 L740,170 L700,140 L680,100 Z" fill="#2a2825" opacity=".6"/>
+        <path d="M720,220 L760,210 L800,220 L820,240 L800,260 L760,250 L730,240 Z" fill="#2a2825" opacity=".6"/>
+        <path d="M750,260 L790,255 L810,270 L790,280 L755,275 Z" fill="#2a2825" opacity=".5"/>
+        <path d="M810,90 L820,80 L830,90 L825,110 L815,120 L808,105 Z" fill="#2a2825" opacity=".6"/>
+      </svg>
+      <div class="map-header">
+        <div>
+          <div class="section-label" style="margin-bottom:4px">Choose your world</div>
+          <div class="map-title">Where will you be born?</div>
+        </div>
+        <div class="map-year" id="mapYear">700 BCE</div>
+      </div>
+      <div class="map-pin active" data-era="sparta" style="left:48%;top:28%">
+        <div class="pin-dot" style="background:var(--sparta);color:var(--sparta)"></div>
+        <div class="pin-label"><span class="pin-name">Sparta</span><span class="pin-date">700 BCE</span></div>
+      </div>
+      <div class="map-pin dimmed" data-era="athens" style="left:50%;top:30%">
+        <div class="pin-dot" style="background:var(--athens);color:var(--athens)"></div>
+        <div class="pin-label"><span class="pin-name">Athens</span><span class="pin-date">450 BCE</span></div>
+      </div>
+      <div class="map-pin dimmed" data-era="viking" style="left:48%;top:12%">
+        <div class="pin-dot" style="background:var(--viking);color:var(--viking)"></div>
+        <div class="pin-label"><span class="pin-name">Scandinavia</span><span class="pin-date">793 CE</span></div>
+      </div>
+      <div class="map-pin dimmed" data-era="igbo" style="left:46%;top:56%">
+        <div class="pin-dot" style="background:var(--igbo);color:var(--igbo)"></div>
+        <div class="pin-label"><span class="pin-name">Igboland</span><span class="pin-date">Pre-colonial</span></div>
+      </div>
+      <div class="map-pin dimmed" data-era="bugis" style="left:76%;top:52%">
+        <div class="pin-dot" style="background:var(--bugis);color:var(--bugis)"></div>
+        <div class="pin-label"><span class="pin-name">Sulawesi</span><span class="pin-date">Pre-colonial</span></div>
+      </div>
+      <div class="map-pin dimmed" data-era="hijra" style="left:64%;top:34%">
+        <div class="pin-dot" style="background:var(--hijra);color:var(--hijra)"></div>
+        <div class="pin-label"><span class="pin-name">Mughal India</span><span class="pin-date">1500s</span></div>
+      </div>
+      <div class="map-pin dimmed" data-era="mosuo" style="left:74%;top:30%">
+        <div class="pin-dot" style="background:var(--mosuo);color:var(--mosuo)"></div>
+        <div class="pin-label"><span class="pin-name">Mosuo, China</span><span class="pin-date">Traditional</span></div>
+      </div>
+      <div class="map-pin dimmed" data-era="edo" style="left:84%;top:24%">
+        <div class="pin-dot" style="background:var(--edo);color:var(--edo)"></div>
+        <div class="pin-label"><span class="pin-name">Edo Japan</span><span class="pin-date">1603 CE</span></div>
+      </div>
+      <div class="map-pin dimmed" data-era="weimar" style="left:49%;top:18%">
+        <div class="pin-dot" style="background:var(--weimar);color:var(--weimar)"></div>
+        <div class="pin-label"><span class="pin-name">Berlin</span><span class="pin-date">1920s</span></div>
+      </div>
+      <div class="map-pin dimmed" data-era="machismo" style="left:22%;top:46%">
+        <div class="pin-dot" style="background:var(--machismo);color:var(--machismo)"></div>
+        <div class="pin-label"><span class="pin-name">Mexico</span><span class="pin-date">1950s</span></div>
+      </div>
+      <div class="map-pin dimmed" data-era="fifties" style="left:20%;top:28%">
+        <div class="pin-dot" style="background:var(--fifties);color:var(--fifties)"></div>
+        <div class="pin-label"><span class="pin-name">America</span><span class="pin-date">1950s</span></div>
+      </div>
+      <div class="map-info" id="mapInfo">
+        <button class="info-close" id="infoClose" type="button">&times;</button>
+        <h3 id="infoTitle"></h3>
+        <span class="info-date" id="infoDate"></span>
+        <p id="infoDesc"></p>
+        <div class="game-badge" id="infoGameBadge"></div>
+        <button class="enter-btn" id="infoBtn" type="button">Enter this world</button>
+      </div>
+      <div class="time-slider-container">
+        <div class="time-labels">
+          <span>700 BCE</span><span>0 CE</span><span>500</span><span>1000</span><span>1500</span><span>2000</span>
+        </div>
+        <div class="time-track">
+          <div class="time-track-bg"></div>
+          <div class="time-track-fill" id="timeFill" style="width:0%"></div>
+          <div class="era-marker" style="left:0%;background:var(--sparta);color:var(--sparta)" data-era="sparta"><span class="era-marker-label" style="color:var(--sparta)">Sparta</span></div>
+          <div class="era-marker" style="left:9.4%;background:var(--athens);color:var(--athens)" data-era="athens"><span class="era-marker-label" style="color:var(--athens)">Athens</span></div>
+          <div class="era-marker" style="left:55.3%;background:var(--viking);color:var(--viking)" data-era="viking"><span class="era-marker-label" style="color:var(--viking)">Vikings</span></div>
+          <div class="era-marker" style="left:77.8%;background:var(--igbo);color:var(--igbo)" data-era="igbo"><span class="era-marker-label" style="color:var(--igbo)">Igbo</span></div>
+          <div class="era-marker" style="left:81.5%;background:var(--bugis);color:var(--bugis)" data-era="bugis"><span class="era-marker-label" style="color:var(--bugis)">Bugis</span></div>
+          <div class="era-marker" style="left:83.4%;background:var(--hijra);color:var(--hijra)" data-era="hijra"><span class="era-marker-label" style="color:var(--hijra)">Hijra</span></div>
+          <div class="era-marker" style="left:85.3%;background:var(--mosuo);color:var(--mosuo)" data-era="mosuo"><span class="era-marker-label" style="color:var(--mosuo)">Mosuo</span></div>
+          <div class="era-marker" style="left:85.3%;background:var(--edo);color:var(--edo)" data-era="edo"><span class="era-marker-label" style="color:var(--edo)">Edo</span></div>
+          <div class="era-marker" style="left:97.4%;background:var(--weimar);color:var(--weimar)" data-era="weimar"><span class="era-marker-label" style="color:var(--weimar)">Weimar</span></div>
+          <div class="era-marker" style="left:98.1%;background:var(--machismo);color:var(--machismo)" data-era="machismo"><span class="era-marker-label" style="color:var(--machismo)">Mexico</span></div>
+          <div class="era-marker" style="left:98.1%;background:var(--fifties);color:var(--fifties)" data-era="fifties"><span class="era-marker-label" style="color:var(--fifties)">1950s US</span></div>
+          <input type="range" min="-700" max="1970" value="-700" id="timeSlider">
+        </div>
+        <div class="time-hint">Drag the timeline to travel through history — 11 cultures across 2,700 years</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORY (SCROLL) -->
+  <div class="screen" id="storyScreen">
+    <a href="#" class="story-back" id="storyBack">← Choose another era</a>
+    <div class="story-era-badge" id="storyEraBadge"></div>
+    <div class="story-scroll" id="storyScroll">
+      <section class="story-section reveal" id="storyIntro"></section>
+      <section class="story-section reveal" id="storyChoice"></section>
+      <section class="story-section reveal" id="storyNarrative"></section>
+      <section class="story-game-section" id="storyGameSection">
+        <div class="story-game-wrapper">
+          <div class="story-game-header" id="storyGameHeader"></div>
+          <div class="story-game-area" id="storyGameArea"></div>
+          <div class="game-continue" id="gameContinue">
+            <p style="margin-bottom:16px;color:var(--muted);font-size:14px" id="gameResultText"></p>
+            <button class="game-continue-btn" id="gameContinueBtn" type="button">Continue your journey →</button>
+          </div>
+        </div>
+      </section>
+      <section class="story-section story-outcome reveal" id="storyOutcome"></section>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
